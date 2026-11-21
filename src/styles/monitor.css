@@ -3,193 +3,286 @@
 	flex-direction: column;
 	gap: 2.5rem;
 }
+
 .status-card {
-	border-top: 2px solid var(--accent);
-	border-bottom: 1px solid var(--border);
-	padding: 1.75rem 0;
+	padding: 1.5rem 1.75rem;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-left: 2px solid var(--accent);
+	border-radius: var(--radius-sm);
 }
+
 .status-row {
 	display: flex;
-	align-items: center;
+	align-items: baseline;
 	justify-content: space-between;
-	gap: 1.5rem;
+	gap: 1.25rem;
 	flex-wrap: wrap;
 }
+
 .status-name {
 	font-size: 1.125rem;
 	font-weight: 600;
-	letter-spacing: -0.025em;
+	letter-spacing: -0.02em;
+	color: var(--text-primary);
 }
+
 .status-stream {
-	font-size: 0.8125rem;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
 	color: var(--text-tertiary);
-	margin-top: 0.4rem;
+	margin-top: 0.35rem;
 }
+
 .status-uptime {
 	text-align: right;
 }
+
 .status-uptime-value {
-	font-size: 2.5rem;
+	font-family: var(--font-mono);
+	font-size: 2rem;
 	font-weight: 500;
-	letter-spacing: -0.05em;
+	letter-spacing: -0.03em;
 	font-variant-numeric: tabular-nums;
 	line-height: 1.1;
+	color: var(--text-primary);
 }
+
 .status-uptime-value .unit {
-	font-size: 0.5em;
+	font-size: 0.55em;
 	color: var(--text-tertiary);
 	margin-left: 0.15em;
 }
+
 .status-uptime-range {
 	display: block;
-	font-size: 0.75rem;
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
 	color: var(--text-tertiary);
-	margin-top: 0.5rem;
+	margin-top: 0.35rem;
 }
+
 .status-note {
-	margin-top: 1.5rem;
+	margin-top: 1.15rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--border);
 	font-size: 0.875rem;
 	color: var(--text-secondary);
 }
+
+/* Hairline 2x2 instrument grid */
 .metrics-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 2rem;
+	gap: 1px;
+	background: var(--border);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	overflow: hidden;
 }
+
 .metric-card {
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
+	padding: 1.35rem 1.5rem;
+	background: var(--bg);
 }
+
 .metric-label {
-	font-size: 0.9375rem;
-	color: var(--text-secondary);
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	color: var(--text-tertiary);
 }
+
 .metric-value-row {
 	display: flex;
 	align-items: baseline;
-	gap: 0.4rem;
-	margin-top: 0.5rem;
+	gap: 0.35rem;
+	margin-top: 0.6rem;
 }
+
 .metric-value {
-	font-size: 2.75rem;
+	font-family: var(--font-mono);
+	font-size: 2.125rem;
 	font-weight: 500;
-	letter-spacing: -0.05em;
+	letter-spacing: -0.03em;
 	font-variant-numeric: tabular-nums;
-	line-height: 1.2;
+	line-height: 1.15;
+	color: var(--text-primary);
 }
+
 .metric-unit {
-	font-size: 0.9375rem;
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
 	color: var(--text-tertiary);
 }
+
 .metric-bar-wrapper {
 	position: relative;
 	margin-top: 1rem;
-	padding-bottom: 1.1rem;
+	padding-bottom: 1rem;
 }
+
 .metric-bar-bg {
 	width: 100%;
 	height: 3px;
 	background: var(--border);
 	overflow: hidden;
 }
+
 .metric-bar-fill {
 	height: 100%;
 	transition:
-		width 1s ease,
-		background-color 600ms ease;
+		width 900ms ease,
+		background-color 500ms ease;
 }
+
 .metric-bar-fill[data-tone='ok'] {
 	background: var(--status-ok);
 }
+
 .metric-bar-fill[data-tone='warn'] {
 	background: var(--status-warn);
 }
+
 .metric-bar-fill[data-tone='critical'] {
 	background: var(--status-critical);
 }
+
 .metric-ticks-container {
 	position: absolute;
-	top: -3px;
+	top: -2px;
 	left: 0;
 	width: 100%;
 	height: 100%;
 	pointer-events: none;
 }
+
 .metric-tick {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 }
+
 .metric-tick.align-left {
 	align-items: flex-start;
 }
+
 .metric-tick.align-right {
 	align-items: flex-end;
 }
+
 .metric-tick-line {
 	width: 1px;
 	height: 7px;
 	background: var(--text-tertiary);
 }
+
 .metric-tick-label {
+	font-family: var(--font-mono);
 	font-size: 0.6875rem;
 	color: var(--text-tertiary);
-	margin-top: 0.3rem;
+	margin-top: 0.25rem;
 	line-height: 1;
 }
+
 .metric-description {
 	margin-top: auto;
-	padding-top: 0.5rem;
+	padding-top: 0.4rem;
 	font-size: 0.8125rem;
-	line-height: 1.7;
+	line-height: 1.65;
 	color: var(--text-tertiary);
 }
+
 .excuse-card {
 	padding-top: 1.5rem;
 	border-top: 1px solid var(--border);
 }
+
 .excuse-head {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
 }
+
 .excuse-title {
-	font-size: 0.875rem;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
 	color: var(--text-tertiary);
 }
+
+.excuse-actions {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.excuse-action-btn,
 .excuse-roll-btn {
 	border: 0;
-	padding: 0.5rem 0;
+	padding: 0.25rem 0;
 	background: transparent;
-	color: var(--accent);
-	font-size: 0.8125rem;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
 	cursor: pointer;
 	text-decoration: underline;
 	text-underline-offset: 4px;
+	transition:
+		color var(--transition-fast),
+		text-decoration-color var(--transition-fast);
 }
+
+.excuse-action-btn {
+	color: var(--text-secondary);
+	text-decoration-color: var(--border-strong);
+}
+
+.excuse-action-btn:hover {
+	color: var(--text-primary);
+	text-decoration-color: var(--text-primary);
+}
+
+.excuse-roll-btn {
+	color: var(--accent);
+}
+
+.excuse-roll-btn:hover {
+	color: var(--text-primary);
+}
+
 .excuse-quote {
 	margin-top: 0.75rem;
 	font-size: 0.9375rem;
-	line-height: 1.8;
+	line-height: 1.75;
 	color: var(--text-secondary);
-	min-height: 3.5rem;
+	min-height: 3.25rem;
 }
-@media (max-width: 480px) {
+
+.excuse-quote.is-placeholder {
+	color: var(--text-tertiary);
+}
+
+@media (max-width: 560px) {
 	.metrics-grid {
-		gap: 1.75rem 1rem;
+		grid-template-columns: 1fr;
 	}
-	.metric-value {
-		font-size: 2.25rem;
+	.status-card {
+		padding: 1.25rem;
 	}
-	.status-name {
-		font-size: 1rem;
+	.status-uptime {
+		text-align: left;
 	}
 	.status-uptime-value {
-		font-size: 2rem;
+		font-size: 1.75rem;
 	}
-	.status-row {
-		gap: 1rem;
+	.metric-card {
+		padding: 1.25rem;
+	}
+	.metric-value {
+		font-size: 1.875rem;
 	}
 }

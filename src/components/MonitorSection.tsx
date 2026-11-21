@@ -9,20 +9,20 @@ interface MonitorSectionProps {
 	streamStatus: StreamStatus
 	lastUpdated: Date | null
 	clusterUptime: number | null
-	excuse: string
+	excuse: string | null
 	onRollExcuse: () => void
 }
 
 const STREAM_LABELS: Record<StreamStatus, string> = {
-	sse: 'live · sse stream',
-	polling: 'live · http polling',
-	connecting: 'connecting…',
+	sse: 'SSE stream',
+	polling: 'HTTP polling',
+	connecting: 'Connecting…',
 }
 
 const getUptimeComment = (uptime: number) => {
-	if (uptime >= 99) return 'Perfect uptime — something feels odd.'
-	if (uptime > 95) return 'A hiccup or two, all resolved.'
-	if (uptime > 50) return 'A rough week for the node.'
+	if (uptime >= 99) return 'Nominal uptime across the server window.'
+	if (uptime > 95) return 'Minor disruption recorded, currently recovered.'
+	if (uptime > 50) return 'Degraded availability over the recent window.'
 	return 'The cluster has seen better days.'
 }
 
@@ -79,7 +79,7 @@ function buildMetricConfigs(m: SystemMetrics): MetricConfig[] {
 			unit: 'GB',
 			percent: m.disk_percent,
 			tone: toneFor(m.disk_percent, 80, 95),
-			description: 'Used space on the 150 GB NVMe volume.',
+			description: 'Allocated on a 150 GB NVMe volume.',
 		},
 		{
 			label: 'Resource pressure',
@@ -88,7 +88,7 @@ function buildMetricConfigs(m: SystemMetrics): MetricConfig[] {
 			percent: psiToBarPercent(psi),
 			tone: toneFor(psi, 20, 60),
 			description:
-				'Average resource pressure across CPU, memory and I/O. Above 20% signals starvation.',
+				'Average CPU, memory, and I/O pressure. Above 20% signals starvation.',
 			ticks: [{ percent: 70, label: '20%' }],
 		},
 	]
@@ -106,13 +106,15 @@ export function MonitorSection({
 
 	return (
 		<section className="monitor fade-in" aria-label="Live monitor">
-			{/* Cluster status */}
 			<div className="status-card">
 				<div className="status-row">
 					<div className="status-id">
-						<div>
-							<div className="status-name">Self-hosted k3s cluster</div>
-							<div className="status-stream">{STREAM_LABELS[streamStatus]}</div>
+						<h2 className="status-name">Self-hosted k3s cluster</h2>
+						<div className="status-stream">
+							{STREAM_LABELS[streamStatus]}
+							{lastUpdated
+								? ` · updated ${lastUpdated.toLocaleTimeString('en-US')}`
+								: ''}
 						</div>
 					</div>
 
@@ -121,26 +123,21 @@ export function MonitorSection({
 							{uptime === null ? '—' : uptime.toFixed(2)}
 							<span className="unit">%</span>
 						</div>
-						<span className="status-uptime-range">uptime · server window</span>
+						<span className="status-uptime-range">uptime · 5m window</span>
 					</div>
 				</div>
 
 				<p className="status-note">
 					{uptime === null
-						? 'Waiting for the first reading.'
+						? 'Waiting for the first telemetry reading.'
 						: getUptimeComment(uptime)}
 				</p>
 			</div>
 
-			{/* Live metrics */}
 			<div className="metrics-section">
 				<div className="section-head">
-					<h2 className="section-head-title">System metrics</h2>
-					<span className="section-head-meta">
-						{lastUpdated
-							? `updated ${lastUpdated.toLocaleTimeString('en-US')}`
-							: 'waiting for a reading'}
-					</span>
+					<h3 className="section-head-title">System metrics</h3>
+					<span className="section-head-meta">live node readings</span>
 				</div>
 
 				<div className="metrics-grid">
@@ -155,7 +152,6 @@ export function MonitorSection({
 				</div>
 			</div>
 
-			{/* Easter egg */}
 			<ExcuseGenerator excuse={excuse} onRoll={onRollExcuse} />
 		</section>
 	)

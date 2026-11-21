@@ -38,8 +38,8 @@ function renderRoute(route: string): string {
 	)
 }
 
-// 1. Render main entry (/metrics as default route)
-const defaultHtml = renderRoute('/metrics')
+// 1. Render main entry (/projects as default route)
+const defaultHtml = renderRoute('/projects')
 
 // Inject into #container
 const containerRegex = /<div id="container">[\s\S]*?<\/div>/
@@ -54,7 +54,7 @@ const updatedIndex = template.replace(
 )
 
 fs.writeFileSync(INDEX_PATH, updatedIndex, 'utf-8')
-console.log('✓ Successfully prerendered dist/index.html (default: /metrics)')
+console.log('✓ Successfully prerendered dist/index.html (default: /projects)')
 
 // 2. Generate static route pages for Cloudflare Pages (instant deep-link loading)
 for (const tab of TABS) {

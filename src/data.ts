@@ -18,7 +18,7 @@ export interface Experience {
 	role: string
 	period?: string
 	link: string
-	highlights: string[]
+	summary: string
 	techs: string[]
 }
 
@@ -27,46 +27,42 @@ export interface Project {
 	link: string
 	techs: string[]
 	desc: string
+	featured?: boolean
+	demoRoute?: string
+	demoLabel?: string
 }
 
 export const TABS = [
-	{ id: 'monitor', label: 'Monitor', route: '/metrics' },
-	{ id: 'experience', label: 'Experience', route: '/experience' },
 	{ id: 'projects', label: 'Projects', route: '/projects' },
+	{ id: 'experience', label: 'Experience', route: '/experience' },
+	{ id: 'monitor', label: 'Monitor', route: '/metrics' },
 	{ id: 'play', label: 'Play', route: '/play' },
 ] as const
 
 export const EXPERIENCES: Experience[] = [
 	{
 		company: 'Roxcode',
-		role: 'Full Stack Developer',
-		period: 'May 2025 – today',
+		role: 'Full-Stack Developer',
+		period: 'May 2025 – present',
 		link: 'https://roxcode.io/',
-		highlights: [
-			"Built and maintained integrations behind loyalty programs at Internacional Shopping, Nectar Market and Flamboyant's.",
-			'Built RAG pipelines on in-house invoice classification solutions and TFLite mobile implementation.',
-			'Full-stack development, legacy system maintenance and evolution.',
-		],
+		summary:
+			'Built and maintained loyalty-program integrations for Internacional Shopping, Nectar Market, and Flamboyant. Designed RAG pipelines for internal invoice classification, shipped TFLite mobile models, and maintained full-stack and legacy systems.',
 		techs: ['Golang', 'NestJS', 'AI/RAG', 'Grafana'],
 	},
 	{
 		company: 'Fascode',
-		role: 'DevOps and Architect',
+		role: 'DevOps & Architect',
 		link: 'https://www.fascode.com.br/',
-		highlights: [
-			'Development of internal core products as well as custom client solutions.',
-			'Infrastructure architecture and maintenance across distributed projects.',
-		],
+		summary:
+			'Developed internal core products and custom client software while architecting and maintaining infrastructure across distributed projects.',
 		techs: ['Spring Boot', 'CI/CD', 'GitOps', 'Grafana'],
 	},
 	{
 		company: 'Metria Sales',
-		role: 'Freelance Full Stack Developer',
+		role: 'Freelance Full-Stack Developer',
 		link: 'https://metriasales.com/',
-		highlights: [
-			'Full-stack web and AI development for sales CRM.',
-			'DevOps, CI and deployment.',
-		],
+		summary:
+			'Built full-stack web and AI features for a sales CRM, handling containerization, CI pipelines, and production deployments.',
 		techs: ['Docker', 'Node.js', 'CI/CD'],
 	},
 ]
@@ -76,26 +72,29 @@ export const PROJECTS: Project[] = [
 		name: 'Plinth',
 		link: 'https://about.plinth.sh-lucas.dev',
 		techs: ['Rust', 'Auditable by design', 'TTD'],
-		desc: 'A balance engine with configurable rules that handles concurrency, auditing and consistency for you.',
+		desc: 'A balance and ledger engine with configurable rules that handles concurrency, auditing, and strict consistency.',
+		featured: true,
+		demoRoute: '/play',
+		demoLabel: 'Try the live ledger demo',
 	},
 	{
 		name: 'vops',
 		link: 'https://github.com/sh-lucas/vops',
 		techs: ['Go', 'Podman', 'GitOps'],
-		desc: 'Self-host containers from a Git repo of Compose files. One Go binary with its own registry, rolling releases and rollback.',
+		desc: 'Self-host containers from a Git repo of Compose files. One Go binary with its own registry, rolling releases, and rollbacks.',
 	},
 	{
 		name: 'honeypot-ops',
 		link: 'https://github.com/sh-lucas/honeypot-ops',
 		techs: ['NixOS', 'Kubernetes', 'FluxCD', 'SOPS'],
-		desc: 'The very soul of my K3s cluster. Fully reproducible from Git, secrets included (SOPS-encrypted).',
-  },
-  {
-    name: 'libsql-handler',
-    link: 'https://github.com/sh-lucas/libsql-handler',
-    techs: ['Go', 'LibSQL', 'tcp'],
-    desc: 'Expose your sqlite on the web just like libsql/sqld, but as a golang handler.',
-  },
+		desc: 'Declarative configuration for my self-hosted K3s cluster — reproducible from Git, SOPS-encrypted secrets included.',
+	},
+	{
+		name: 'libsql-handler',
+		link: 'https://github.com/sh-lucas/libsql-handler',
+		techs: ['Go', 'LibSQL', 'TCP'],
+		desc: 'Expose SQLite over the web like libsql/sqld, packaged as a lightweight Go handler.',
+	},
 ]
 
 export const PRODUCTION_EXCUSES = [

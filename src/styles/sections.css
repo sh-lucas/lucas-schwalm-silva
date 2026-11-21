@@ -1,105 +1,217 @@
-.experience-list {
+/* ==========================================================================
+   Projects & Experience sections
+   ========================================================================== */
+
+.projects-section {
 	display: flex;
 	flex-direction: column;
-	gap: 2.5rem;
+	gap: 2.75rem;
 }
-.experience-item:not(:last-child) {
-	padding-bottom: 2.5rem;
-	border-bottom: 1px solid var(--border);
-}
-.experience-header {
-	display: flex;
-	flex-direction: column;
-	gap: 0.35rem;
-}
-.experience-role {
-	font-size: 1.25rem;
-	font-weight: 600;
-	letter-spacing: -0.025em;
-	color: var(--text-primary);
-}
-.experience-company {
-	align-self: start;
-	color: var(--accent);
-	font-size: 0.9375rem;
-	text-underline-offset: 4px;
-	text-decoration-color: transparent;
-}
-.experience-company:hover {
-	text-decoration-color: currentColor;
-}
-.experience-period {
-	color: var(--text-tertiary);
-	font-size: 0.8125rem;
-}
-.experience-highlights {
-	margin: 1rem 0 0 1.1rem;
-	display: flex;
-	flex-direction: column;
-	gap: 0.65rem;
-	color: var(--text-secondary);
-	font-size: 0.9375rem;
-	line-height: 1.8;
-}
-.experience-highlights li::marker {
-	color: var(--text-tertiary);
-}
-.experience-tags,
-.project-tags {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.35rem 1rem;
-	margin-top: 1rem;
-}
-.tag {
-	font-size: 0.8125rem;
-	color: var(--text-tertiary);
-}
-.project-list {
-	display: flex;
-	flex-direction: column;
-}
-.project-item {
-	display: block;
-	padding: 1.75rem 0;
-	border-bottom: 1px solid var(--border);
-	text-decoration: none;
-}
-.project-item:last-child {
-	border-bottom: 0;
-}
-.project-head {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.5rem;
-}
-.project-name {
-	font-size: 1.375rem;
-	font-weight: 600;
-	color: var(--text-primary);
-	letter-spacing: -0.035em;
-	transition: color var(--transition-fast);
-}
-.project-item:hover .project-name {
-	color: var(--accent);
-	text-decoration: underline;
-	text-underline-offset: 5px;
-}
-.project-desc {
-	margin-top: 0.6rem;
-	color: var(--text-secondary);
-	font-size: 0.9375rem;
-	line-height: 1.8;
-}
+
 .project-featured {
-	margin-bottom: 0.5rem;
 	padding: 1.75rem;
 	background: var(--surface);
 	border: 1px solid var(--border);
-	border-left: 3px solid var(--accent);
+	border-left: 2px solid var(--accent);
 	border-radius: var(--radius-sm);
 }
-.project-featured .project-name {
-	font-size: 2rem;
+
+.project-featured-name {
+	font-size: 1.75rem;
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	line-height: 1.2;
+	color: var(--text-primary);
+}
+
+.project-featured-name a {
+	text-decoration: none;
+	transition: color var(--transition-fast);
+}
+
+.project-featured-name a:hover {
+	color: var(--accent);
+}
+
+.project-featured-name a:hover .link-arrow {
+	color: var(--accent);
+	transform: translate(2px, -2px);
+}
+
+.project-featured .project-desc {
+	max-width: 38rem;
+	margin-top: 0.75rem;
+	font-size: 0.9375rem;
+}
+
+.project-featured-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.5rem;
+	margin-top: 1.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--border);
+}
+
+.project-action-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	border: 0;
+	background: transparent;
+	padding: 0.2rem 0;
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	color: var(--text-secondary);
+	text-decoration: underline;
+	text-decoration-color: var(--border-strong);
+	text-underline-offset: 4px;
+	cursor: pointer;
+	transition:
+		color var(--transition-fast),
+		text-decoration-color var(--transition-fast);
+}
+
+.project-action-link.primary {
+	color: var(--accent);
+	text-decoration-color: rgba(223, 168, 126, 0.45);
+}
+
+.project-action-link:hover {
+	color: var(--text-primary);
+	text-decoration-color: var(--text-primary);
+}
+
+.project-action-link.primary:hover {
+	color: var(--text-primary);
+	text-decoration-color: var(--accent);
+}
+
+/* Other projects list */
+.project-list {
+	display: flex;
+	flex-direction: column;
+	border-top: 1px solid var(--border);
+}
+
+.project-item {
+	display: block;
+	padding: 1.5rem 0;
+	border-bottom: 1px solid var(--border);
+	text-decoration: none;
+}
+
+.project-item:last-child {
+	border-bottom: 0;
+}
+
+.project-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.project-name {
+	font-size: 1.125rem;
+	font-weight: 600;
+	color: var(--text-primary);
+	letter-spacing: -0.02em;
+	transition: color var(--transition-fast);
+}
+
+.project-item:hover .project-name {
+	color: var(--accent);
+}
+
+.project-item:hover .link-arrow {
+	color: var(--accent);
+	transform: translate(2px, -2px);
+}
+
+.project-desc {
+	margin-top: 0.5rem;
+	color: var(--text-secondary);
+	font-size: 0.875rem;
+	line-height: 1.75;
+}
+
+/* Experience list */
+.experience-list {
+	display: flex;
+	flex-direction: column;
+	border-top: 1px solid var(--border);
+}
+
+.experience-item {
+	padding: 1.75rem 0;
+	border-bottom: 1px solid var(--border);
+}
+
+.experience-item:last-child {
+	border-bottom: 0;
+}
+
+.experience-header {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.4rem 1rem;
+}
+
+.experience-title-group {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.65rem;
+}
+
+.experience-role {
+	font-size: 1.125rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	color: var(--text-primary);
+}
+
+.experience-company {
+	color: var(--accent);
+	font-size: 0.875rem;
+	text-decoration: none;
+	transition: color var(--transition-fast);
+}
+
+.experience-company:hover {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.experience-company:hover .link-arrow {
+	color: var(--accent);
+	transform: translate(2px, -2px);
+}
+
+.experience-period {
+	font-family: var(--font-mono);
+	color: var(--text-tertiary);
+	font-size: 0.75rem;
+	white-space: nowrap;
+}
+
+.experience-summary {
+	margin-top: 0.75rem;
+	color: var(--text-secondary);
+	font-size: 0.875rem;
+	line-height: 1.75;
+	max-width: 40rem;
+}
+
+@media (max-width: 480px) {
+	.project-featured {
+		padding: 1.35rem;
+	}
+	.project-featured-name {
+		font-size: 1.5rem;
+	}
 }

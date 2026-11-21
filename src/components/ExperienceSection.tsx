@@ -7,10 +7,10 @@ export function ExperienceSection() {
 				<h2 className="section-head-title">Experience</h2>
 				<button
 					type="button"
-					className="section-head-meta social-btn no-print"
+					className="section-action no-print"
 					onClick={() => window.print()}
 				>
-					Download PDF
+					Save as PDF
 				</button>
 			</div>
 
@@ -18,27 +18,28 @@ export function ExperienceSection() {
 				{EXPERIENCES.map((exp) => (
 					<article key={exp.company} className="experience-item">
 						<div className="experience-header">
-							<h3 className="experience-role">{exp.role}</h3>
-							<a
-								href={exp.link}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="experience-company"
-							>
-								@ {exp.company}
-							</a>
+							<div className="experience-title-group">
+								<h3 className="experience-role">{exp.role}</h3>
+								<a
+									href={exp.link}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="experience-company"
+								>
+									{exp.company}
+									<span className="link-arrow" aria-hidden="true">
+										↗
+									</span>
+								</a>
+							</div>
 							{exp.period && (
 								<span className="experience-period">{exp.period}</span>
 							)}
 						</div>
 
-						<ul className="experience-highlights">
-							{exp.highlights.map((item) => (
-								<li key={item}>{item}</li>
-							))}
-						</ul>
+						<p className="experience-summary">{exp.summary}</p>
 
-						<div className="experience-tags">
+						<div className="meta-tags">
 							{exp.techs.map((tech) => (
 								<span key={tech} className="tag">
 									{tech}

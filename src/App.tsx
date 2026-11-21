@@ -39,13 +39,19 @@ export function App() {
 	const [clusterUptime, setClusterUptime] = useState<number | null>(null)
 
 	// Easter egg
-	const [excuse, setExcuse] = useState(
-		'Press generate for a production-ready excuse.',
-	)
+	const [excuse, setExcuse] = useState<string | null>(null)
 	const rollExcuse = useCallback(() => {
-		setExcuse(
-			PRODUCTION_EXCUSES[Math.floor(Math.random() * PRODUCTION_EXCUSES.length)],
-		)
+		setExcuse((prev) => {
+			if (PRODUCTION_EXCUSES.length <= 1) return PRODUCTION_EXCUSES[0] ?? null
+			let next = prev
+			while (next === prev) {
+				next =
+					PRODUCTION_EXCUSES[
+						Math.floor(Math.random() * PRODUCTION_EXCUSES.length)
+					]
+			}
+			return next
+		})
 	}, [])
 
 	// Metrics fetching: REST polling as baseline, SSE as live upgrade.
@@ -152,11 +158,14 @@ export function App() {
 
 	return (
 		<>
-			{pathname === '/' && <Navigate to="/metrics" replace />}
+			{pathname === '/' && <Navigate to="/projects" replace />}
 
 			<div className="app-shell">
 				<div className="container">
-					<SiteHeader />
+					<SiteHeader
+						clusterUptime={clusterUptime}
+						onOpenMonitor={() => navigate('/metrics')}
+					/>
 
 					<TabNav
 						activeId={activeTab.id}
@@ -164,6 +173,10 @@ export function App() {
 					/>
 
 					<main className="info-content">
+						{activeTab.id === 'projects' && (
+							<ProjectsSection onNavigate={(route) => navigate(route)} />
+						)}
+						{activeTab.id === 'experience' && <ExperienceSection />}
 						{activeTab.id === 'monitor' && (
 							<MonitorSection
 								metrics={metrics}
@@ -174,17 +187,13 @@ export function App() {
 								onRollExcuse={rollExcuse}
 							/>
 						)}
-						{activeTab.id === 'experience' && <ExperienceSection />}
-						{activeTab.id === 'projects' && <ProjectsSection />}
 						{activeTab.id === 'play' && <CafeSection />}
 					</main>
 				</div>
 
 				<footer className="site-footer">
 					<span>© {new Date().getFullYear()} Lucas Schwalm Silva</span>
-					<span className="footer-meta">
-						React · Vite · hosted with Cloudflare and k3s
-					</span>
+					<span className="footer-meta">React · Vite · Cloudflare · k3s</span>
 				</footer>
 			</div>
 		</>

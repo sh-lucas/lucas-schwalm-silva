@@ -10,19 +10,20 @@
 		--bg: #fff;
 		--surface: #fff;
 		--surface-raised: #fff;
-		--border: #ccc;
+		--border: #d4d4d4;
 		--border-strong: #999;
-		--text-primary: #000;
-		--text-secondary: #222;
+		--text-primary: #111;
+		--text-secondary: #333;
 		--text-tertiary: #555;
-		--accent: #000;
+		--accent: #111;
 	}
 	html {
 		font-size: 13px;
 	}
 	.no-print,
 	.tab-nav,
-	.site-footer {
+	.site-footer,
+	.link-arrow {
 		display: none !important;
 	}
 	.print-only {
@@ -58,48 +59,32 @@
 	}
 	.header-bio {
 		max-width: none;
-		line-height: 1.6;
+		gap: 0.35rem;
+		line-height: 1.55;
 	}
 	.header-contacts {
 		flex-wrap: wrap;
 		gap: 0.25rem 1.25rem;
-		font-size: 0.875rem;
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
 	}
 	a {
 		text-decoration: none !important;
 	}
-	.experience-list {
-		gap: 1.25rem;
-	}
-	.experience-item:not(:last-child) {
-		padding-bottom: 1.25rem;
-	}
 	.experience-item {
+		padding: 1.15rem 0;
 		break-inside: avoid;
-	}
-	.experience-header {
-		display: grid;
-		grid-template-columns: 1fr auto;
-		gap: 0.15rem 1rem;
 	}
 	.experience-role {
 		font-size: 1.1rem;
 		letter-spacing: 0;
 	}
-	.experience-company {
-		grid-column: 1;
+	.experience-summary {
+		max-width: none;
+		margin-top: 0.45rem;
+		line-height: 1.55;
 	}
-	.experience-period {
-		grid-column: 2;
-		grid-row: 1;
-		align-self: center;
-	}
-	.experience-highlights {
-		margin-top: 0.5rem;
-		gap: 0.2rem;
-		line-height: 1.5;
-	}
-	.experience-tags {
+	.meta-tags {
 		margin-top: 0.5rem;
 	}
 }
