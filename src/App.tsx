@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 
-import { CafeSection } from './components/CafeSection'
 import { ExperienceSection } from './components/ExperienceSection'
 import { MonitorSection } from './components/MonitorSection'
 import { ProjectsSection } from './components/ProjectsSection'
@@ -173,9 +172,7 @@ export function App() {
 					/>
 
 					<main className="info-content">
-						{activeTab.id === 'projects' && (
-							<ProjectsSection onNavigate={(route) => navigate(route)} />
-						)}
+						{activeTab.id === 'projects' && <ProjectsSection />}
 						{activeTab.id === 'experience' && <ExperienceSection />}
 						{activeTab.id === 'monitor' && (
 							<MonitorSection
@@ -187,7 +184,6 @@ export function App() {
 								onRollExcuse={rollExcuse}
 							/>
 						)}
-						{activeTab.id === 'play' && <CafeSection />}
 					</main>
 				</div>
 

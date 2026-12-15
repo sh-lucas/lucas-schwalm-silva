@@ -27,16 +27,12 @@ export interface Project {
 	link: string
 	techs: string[]
 	desc: string
-	featured?: boolean
-	demoRoute?: string
-	demoLabel?: string
 }
 
 export const TABS = [
 	{ id: 'projects', label: 'Projects', route: '/projects' },
 	{ id: 'experience', label: 'Experience', route: '/experience' },
 	{ id: 'monitor', label: 'Monitor', route: '/metrics' },
-	{ id: 'play', label: 'Play', route: '/play' },
 ] as const
 
 export const EXPERIENCES: Experience[] = [
@@ -69,13 +65,16 @@ export const EXPERIENCES: Experience[] = [
 
 export const PROJECTS: Project[] = [
 	{
-		name: 'Plinth',
-		link: 'https://about.plinth.sh-lucas.dev',
-		techs: ['Rust', 'Auditable by design', 'TTD'],
-		desc: 'A balance and ledger engine with configurable rules that handles concurrency, auditing, and strict consistency.',
-		featured: true,
-		demoRoute: '/play',
-		demoLabel: 'Try the live ledger demo',
+		name: 'plothole',
+		link: 'https://github.com/sh-lucas/plothole',
+		techs: [
+			'Go',
+			'State-Machine Testing',
+			'Static Analysis',
+			'Concurrency',
+			'CI',
+		],
+		desc: 'State-machine invariant checker for Go + sqlc. Statically wires and runs real code against SQLite and PostgreSQL to catch multi-step bugs, transaction races, and idempotency issues.',
 	},
 	{
 		name: 'vops',
