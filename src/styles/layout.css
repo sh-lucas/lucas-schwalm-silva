@@ -29,8 +29,20 @@
 .tab-nav {
 	grid-column: 2;
 	display: flex;
-	gap: 2rem;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
 	border-bottom: 1px solid var(--border);
+}
+
+.tab-list {
+	display: flex;
+	gap: 2rem;
+}
+
+.tab-nav .section-action {
+	padding: 0 0 0.85rem;
+	white-space: nowrap;
 }
 
 .tab-btn {
@@ -74,6 +86,7 @@
 	grid-column: 2;
 	min-width: 0;
 	min-height: 20rem;
+	padding-top: 0.5rem;
 }
 
 .site-footer {
@@ -117,8 +130,11 @@
 		padding: 2rem 0 3rem;
 	}
 	.tab-nav {
-		justify-content: space-between;
 		gap: 0.75rem;
+		flex-wrap: wrap;
+	}
+	.tab-list {
+		gap: 1.25rem;
 	}
 	.tab-btn {
 		font-size: 0.8125rem;

@@ -6,14 +6,17 @@
 .project-list {
 	display: flex;
 	flex-direction: column;
-	border-top: 1px solid var(--border);
 }
 
 .project-item {
 	display: block;
-	padding: 1.5rem 0;
+	padding: 1.65rem 0;
 	border-bottom: 1px solid var(--border);
 	text-decoration: none;
+}
+
+.project-item:first-child {
+	padding-top: 0;
 }
 
 .project-item:last-child {
@@ -55,12 +58,15 @@
 .experience-list {
 	display: flex;
 	flex-direction: column;
-	border-top: 1px solid var(--border);
 }
 
 .experience-item {
-	padding: 1.75rem 0;
+	padding: 1.85rem 0;
 	border-bottom: 1px solid var(--border);
+}
+
+.experience-item:first-child {
+	padding-top: 0;
 }
 
 .experience-item:last-child {

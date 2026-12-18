@@ -1,9 +1,4 @@
-interface SiteHeaderProps {
-	clusterUptime: number | null
-	onOpenMonitor: () => void
-}
-
-export function SiteHeader({ clusterUptime, onOpenMonitor }: SiteHeaderProps) {
+export function SiteHeader() {
 	return (
 		<header className="site-header">
 			<div className="header-top">
@@ -24,10 +19,7 @@ export function SiteHeader({ clusterUptime, onOpenMonitor }: SiteHeaderProps) {
 			</div>
 
 			<div className="header-bio">
-				<p>
-					Backend systems, distributed infrastructure, and reproducible
-					deployments.
-				</p>
+				<p>I build backend services, self-hosted infra, and small Go tools.</p>
 				<p>
 					Full-stack at{' '}
 					<a
@@ -86,17 +78,6 @@ export function SiteHeader({ clusterUptime, onOpenMonitor }: SiteHeaderProps) {
 					<span className="social-btn-label">Email</span>
 				</a>
 			</nav>
-
-			<div className="header-cluster no-print">
-				<button type="button" className="cluster-pill" onClick={onOpenMonitor}>
-					<span className="cluster-pill-label">k3s cluster</span>
-					<span className="cluster-pill-value">
-						{clusterUptime === null
-							? 'telemetry →'
-							: `${clusterUptime.toFixed(2)}% uptime →`}
-					</span>
-				</button>
-			</div>
 		</header>
 	)
 }

@@ -4,6 +4,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { ExperienceSection } from './components/ExperienceSection'
 import { MonitorSection } from './components/MonitorSection'
 import { ProjectsSection } from './components/ProjectsSection'
+import { SandWake } from './components/SandWake'
 import { SiteHeader } from './components/SiteHeader'
 import { TabNav } from './components/TabNav'
 import { PRODUCTION_EXCUSES, type SystemMetrics, TABS } from './data'
@@ -53,8 +54,10 @@ export function App() {
 		})
 	}, [])
 
-	// Metrics fetching: REST polling as baseline, SSE as live upgrade.
+	// Metrics fetching: only active while viewing the Monitor tab.
 	useEffect(() => {
+		if (activeTab.id !== 'monitor') return
+
 		let pollingInterval: ReturnType<typeof setInterval> | null = null
 		let eventSource: EventSource | null = null
 		let reconnectTimeout: ReturnType<typeof setTimeout> | null = null
@@ -153,22 +156,32 @@ export function App() {
 			if (reconnectTimeout) clearTimeout(reconnectTimeout)
 			clearInterval(uptimeInterval)
 		}
-	}, [])
+	}, [activeTab.id])
 
 	return (
 		<>
 			{pathname === '/' && <Navigate to="/projects" replace />}
 
+			<SandWake />
+
 			<div className="app-shell">
 				<div className="container">
-					<SiteHeader
-						clusterUptime={clusterUptime}
-						onOpenMonitor={() => navigate('/metrics')}
-					/>
+					<SiteHeader />
 
 					<TabNav
 						activeId={activeTab.id}
 						onChange={(route) => navigate(route)}
+						action={
+							activeTab.id === 'experience' ? (
+								<button
+									type="button"
+									className="section-action no-print"
+									onClick={() => window.print()}
+								>
+									Save as PDF
+								</button>
+							) : null
+						}
 					/>
 
 					<main className="info-content">

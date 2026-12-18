@@ -3,15 +3,8 @@ import { EXPERIENCES } from '../data'
 export function ExperienceSection() {
 	return (
 		<section className="fade-in" aria-label="Experience">
-			<div className="section-head">
+			<div className="section-head print-only">
 				<h2 className="section-head-title">Experience</h2>
-				<button
-					type="button"
-					className="section-action no-print"
-					onClick={() => window.print()}
-				>
-					Save as PDF
-				</button>
 			</div>
 
 			<div className="experience-list">

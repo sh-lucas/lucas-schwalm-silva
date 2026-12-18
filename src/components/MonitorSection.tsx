@@ -20,9 +20,9 @@ const STREAM_LABELS: Record<StreamStatus, string> = {
 }
 
 const getUptimeComment = (uptime: number) => {
-	if (uptime >= 99) return 'Nominal uptime across the server window.'
-	if (uptime > 95) return 'Minor disruption recorded, currently recovered.'
-	if (uptime > 50) return 'Degraded availability over the recent window.'
+	if (uptime >= 99) return 'Healthy over the last 5m.'
+	if (uptime > 95) return 'Minor dip recorded, back up now.'
+	if (uptime > 50) return 'Degraded availability in the last 5m.'
 	return 'The cluster has seen better days.'
 }
 
@@ -129,27 +129,20 @@ export function MonitorSection({
 
 				<p className="status-note">
 					{uptime === null
-						? 'Waiting for the first telemetry reading.'
+						? 'Connecting to the cluster...'
 						: getUptimeComment(uptime)}
 				</p>
 			</div>
 
-			<div className="metrics-section">
-				<div className="section-head">
-					<h3 className="section-head-title">System metrics</h3>
-					<span className="section-head-meta">live node readings</span>
-				</div>
-
-				<div className="metrics-grid">
-					{buildMetricConfigs(metrics).map((config) => (
-						<MetricCard
-							key={config.label}
-							{...config}
-							value={lastUpdated ? config.value : '—'}
-							percent={lastUpdated ? config.percent : 0}
-						/>
-					))}
-				</div>
+			<div className="metrics-grid">
+				{buildMetricConfigs(metrics).map((config) => (
+					<MetricCard
+						key={config.label}
+						{...config}
+						value={lastUpdated ? config.value : '—'}
+						percent={lastUpdated ? config.percent : 0}
+					/>
+				))}
 			</div>
 
 			<ExcuseGenerator excuse={excuse} onRoll={onRollExcuse} />

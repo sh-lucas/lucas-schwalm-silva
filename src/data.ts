@@ -43,14 +43,14 @@ export const EXPERIENCES: Experience[] = [
 		link: 'https://roxcode.io/',
 		summary:
 			'Built and maintained loyalty-program integrations for Internacional Shopping, Nectar Market, and Flamboyant. Designed RAG pipelines for internal invoice classification, shipped TFLite mobile models, and maintained full-stack and legacy systems.',
-		techs: ['Golang', 'NestJS', 'AI/RAG', 'Grafana'],
+		techs: ['Go', 'NestJS', 'AI/RAG', 'Grafana'],
 	},
 	{
 		company: 'Fascode',
 		role: 'DevOps & Architect',
-		link: 'https://www.fascode.com.br/',
+		link: 'https://fascode.com.br/',
 		summary:
-			'Developed internal core products and custom client software while architecting and maintaining infrastructure across distributed projects.',
+			"Architected and maintain the production infrastructure, CI/CD, and observability behind Fascode's SaaS products (CoreVitta, BarberWorkspace) and custom client software, while building backend services.",
 		techs: ['Spring Boot', 'CI/CD', 'GitOps', 'Grafana'],
 	},
 	{
@@ -67,12 +67,7 @@ export const PROJECTS: Project[] = [
 	{
 		name: 'plothole',
 		link: 'https://github.com/sh-lucas/plothole',
-		techs: [
-			'Go',
-			'Fuzzying',
-			'State-Machine Testing',
-			'Concurrency',
-		],
+		techs: ['Go', 'Fuzzing', 'State-Machine Testing', 'Concurrency'],
 		desc: 'State-machine invariant checker for Go + sqlc. Statically wires and runs real code against SQLite and PostgreSQL to catch multi-step bugs, transaction races, and idempotency issues.',
 	},
 	{
@@ -85,7 +80,7 @@ export const PROJECTS: Project[] = [
 		name: 'honeypot-ops',
 		link: 'https://github.com/sh-lucas/honeypot-ops',
 		techs: ['NixOS', 'Kubernetes', 'FluxCD', 'SOPS'],
-		desc: 'Declarative configuration for my self-hosted K3s cluster — reproducible from Git, SOPS-encrypted secrets included.',
+		desc: 'Declarative configuration for my self-hosted K3s cluster, reproducible from Git with SOPS-encrypted secrets.',
 	},
 	{
 		name: 'libsql-handler',
