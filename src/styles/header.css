@@ -82,17 +82,23 @@
 	gap: 0.2rem;
 	color: var(--text-secondary);
 	font-size: 0.8125rem;
+	text-decoration: none;
+	padding: 0.2rem 0;
+	transition: color var(--transition-fast);
+}
+
+.social-btn-label {
 	text-decoration: underline;
 	text-decoration-color: var(--border-strong);
 	text-underline-offset: 4px;
-	padding: 0.2rem 0;
-	transition:
-		color var(--transition-fast),
-		text-decoration-color var(--transition-fast);
+	transition: text-decoration-color var(--transition-fast);
 }
 
 .social-btn:hover {
 	color: var(--accent);
+}
+
+.social-btn:hover .social-btn-label {
 	text-decoration-color: var(--accent);
 }
 

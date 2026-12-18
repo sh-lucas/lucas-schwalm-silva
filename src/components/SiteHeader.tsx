@@ -67,7 +67,8 @@ export function SiteHeader({ clusterUptime, onOpenMonitor }: SiteHeaderProps) {
 					rel="noopener noreferrer"
 					className="social-btn"
 				>
-					GitHub <span aria-hidden="true">↗</span>
+					<span className="social-btn-label">GitHub</span>
+					<span aria-hidden="true">↗</span>
 				</a>
 				<a
 					href="https://www.linkedin.com/in/lucas-schwalm-silva/"
@@ -75,13 +76,14 @@ export function SiteHeader({ clusterUptime, onOpenMonitor }: SiteHeaderProps) {
 					rel="noopener noreferrer"
 					className="social-btn"
 				>
-					LinkedIn <span aria-hidden="true">↗</span>
+					<span className="social-btn-label">LinkedIn</span>
+					<span aria-hidden="true">↗</span>
 				</a>
 				<a
 					href="mailto:lucas.schwalm.silva@gmail.com"
 					className="social-btn primary"
 				>
-					Email
+					<span className="social-btn-label">Email</span>
 				</a>
 			</nav>
 
