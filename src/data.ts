@@ -69,10 +69,9 @@ export const PROJECTS: Project[] = [
 		link: 'https://github.com/sh-lucas/plothole',
 		techs: [
 			'Go',
+			'Fuzzying',
 			'State-Machine Testing',
-			'Static Analysis',
 			'Concurrency',
-			'CI',
 		],
 		desc: 'State-machine invariant checker for Go + sqlc. Statically wires and runs real code against SQLite and PostgreSQL to catch multi-step bugs, transaction races, and idempotency issues.',
 	},
